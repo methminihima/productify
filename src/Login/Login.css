@@ -1,0 +1,71 @@
+/* Login component styles - responsive, accessible, and animated */
+:root{
+  --bg: linear-gradient(180deg,#0f1724 0%, #111827 100%);
+  --card: #0b1220;
+  --accent: #7c5cff;
+  --muted: #9aa4b2;
+  --glass: rgba(255,255,255,0.03);
+}
+
+.login-page{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg);
+}
+
+.login-card{
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  color: #e6eef6;
+  border: 1px solid rgba(255,255,255,0.03);
+  transform-origin: center;
+  animation: floatIn 420ms ease both;
+}
+
+.login-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom: 0.75rem;
+}
+.brand-dot{ width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 14px #7c5cff66 }
+.login-title{ font-size:1.35rem; font-weight:700; margin:0 }
+.login-sub{ font-size:0.85rem; color:var(--muted); margin-top:4px }
+
+.form-row{ margin-top:1rem }
+.field{ display:flex; flex-direction:column; gap:6px }
+.input{ background:var(--glass); border:1px solid rgba(255,255,255,0.04); padding:0.75rem 0.9rem; border-radius:8px; color:inherit; font-size:0.98rem }
+.input:focus{ outline:none; box-shadow: 0 0 0 4px rgba(124,92,255,0.12); border-color: var(--accent) }
+.inline{ display:flex; gap:8px; align-items:center }
+.small{ font-size:0.85rem; color:var(--muted) }
+.actions{ display:flex; justify-content:space-between; align-items:center; margin-top:12px }
+.btn{ cursor:pointer; padding:0.6rem 0.9rem; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background: linear-gradient(180deg, rgba(124,92,255,0.14), rgba(124,92,255,0.06)); color:#fff; font-weight:600 }
+.btn.secondary{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); font-weight:500 }
+
+.error{ color:#ffb4b4; font-size:0.85rem; margin-top:6px }
+
+.social-row{ display:flex; gap:8px; margin-top:1rem }
+.social{ flex:1; display:inline-flex; gap:8px; padding:0.6rem; border-radius:8px; align-items:center; justify-content:center; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.02); cursor:pointer }
+.social svg{ width:18px; height:18px }
+
+.helper{ display:flex; gap:8px; align-items:center }
+
+.show-pass{ background:transparent; border:none; color:var(--muted); cursor:pointer; font-size:0.95rem }
+
+.remember{ display:inline-flex; gap:8px; align-items:center }
+
+@keyframes floatIn{
+  from{ transform: translateY(8px) scale(.995); opacity:0 }
+  to{ transform: translateY(0) scale(1); opacity:1 }
+}
+
+@media (max-width:420px){
+  .login-card{ padding:1rem; border-radius:10px }
+}
