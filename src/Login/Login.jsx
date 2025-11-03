@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import './Login.css'
 
 export default function Login({ setView }){
+  const navigate = useNavigate();
+  
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
@@ -31,9 +34,8 @@ export default function Login({ setView }){
     await new Promise(r => setTimeout(r, 900))
     setLoading(false)
 
-    // fake success for demonstration
-    setNotice('Successfully signed in (demo).')
-    // in a real app, you would call an API and handle tokens / redirects
+    // Navigate to Vendor Dashboard after successful login
+    navigate('/VendorDashboard')
   }
 
   return (
